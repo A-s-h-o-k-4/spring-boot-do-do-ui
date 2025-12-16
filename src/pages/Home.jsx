@@ -6,14 +6,14 @@ function Home({setName,setEmail,setEdit}) {
   const [data,setData] = useState([])
 
   useEffect(()=>{
-    axios.get("http://localhost:8080/view")
+    axios.get("https://do-do-backend.onrender.com/view")
     .then((res)=>{setData(res.data)})
     .catch((err)=>{console.log(err);
     })
   },[])
 
   const del = (id)=>{
-    axios.delete(`http://localhost:8080/delete?id=${id}`)
+    axios.delete(`https://do-do-backend.onrender.com/delete?id=${id}`)
     .then(()=>{setData(data.filter(user=>user.id !== id))})
     .catch((err)=>{console.log(err);
     })

@@ -14,7 +14,7 @@ function Login() {
     const userData = {name,email}
 
     if (edit==null) {
-      axios.post("http://localhost:8080/add",userData)
+      axios.post("https://do-do-backend.onrender.com/add",userData)
       .then(res=>{
         setName("")
         setEmail("")
@@ -23,7 +23,7 @@ function Login() {
       }) 
     }
     else{
-      axios.put("http://localhost:8080/update",{
+      axios.put("https://do-do-backend.onrender.com/update",{
         id:edit,
         name,
         email
